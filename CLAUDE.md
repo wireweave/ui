@@ -1,6 +1,6 @@
 # @wireweave/ui
 
-Wireweave 디자인시스템 단일 소스. dashboard / admin / 기타 wireweave 도구가 모두 이 패키지에 의존한다.
+공통 컴포넌트와 토큰의 변경은 [AGENTS.md](AGENTS.md)의 소비자 검증 기준을 따른다. 앱별 흐름과 권한은 각 소비자가 결정한다.
 
 ## 디자인시스템 개요
 
@@ -89,7 +89,7 @@ Wireweave 디자인시스템 단일 소스. dashboard / admin / 기타 wireweave
 
 ## 컴포넌트 추가 절차
 
-1. Radix UI primitive 가 있으면 그 위에 빌드 (a11y 자동)
+1. Radix UI primitive를 조합한 뒤에도 접근 가능한 이름, 키보드 조작과 포커스 이동·복귀를 확인한다.
 2. CVA variant 정의 — variants/sizes/states
 3. 모든 색은 시맨틱 토큰 참조
 4. 라이트/다크 양쪽 시각 검증 (Storybook)
@@ -97,6 +97,8 @@ Wireweave 디자인시스템 단일 소스. dashboard / admin / 기타 wireweave
 6. `src/stories/<Component>.stories.tsx` 추가 (variants/sizes/states 한 화면)
 
 ## sub-export
+
+전체 공개 경로와 CSS 별칭은 `package.json`의 `exports`에서 확인한다. 아래는 사용 예다.
 
 - `@wireweave/ui` — 메인 컴포넌트 (`'use client'`, React 컴포넌트 + 훅)
 - `@wireweave/ui/server` — server-safe 유틸리티 (`getThemeInitScript` 등 SSR 에서 호출 가능)
@@ -107,7 +109,7 @@ Wireweave 디자인시스템 단일 소스. dashboard / admin / 기타 wireweave
 
 ## 테마 시스템 API
 
-`src/components/theme.tsx` 가 host 앱에서 다크 모드를 제어하는 단일 진입점을 제공한다. 단일 진실 공급원은 `html` 요소의 class (`light` / `dark`).
+`src/components/theme.tsx` 가 host 앱에서 다크 모드를 제어하는 단일 진입점을 제공한다. 사용자가 선택한 모드와 실제 표시 테마를 구분한다. `system`에서는 OS 설정을 따르므로 `html`의 클래스만으로 선택값을 추론하지 않는다.
 
 ### `<ThemeProvider>`
 
