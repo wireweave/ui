@@ -84,17 +84,7 @@ CSS 변수에 미리 mix 결과를 만들어 두는 것도 가능:
 
 ## 컴포넌트 → 호스트 앱 토큰 흐름
 
-```
-ui/src/styles/theme.css  (single source)
-    ↓ pnpm build (vite library)
-dist/ui.css
-    ↓ npm publish
-@wireweave/ui/styles
-    ↓ host import
-dashboard/src/app/globals.css:
-  @import "@wireweave/ui/styles/theme.css";
-  @source "../../../node_modules/@wireweave/ui/dist";
-```
+설치한 패키지의 `@wireweave/ui/styles`는 빌드된 `dist/ui.css`를 제공한다. 호스트가 Tailwind로 자체 유틸리티를 생성할 때 쓰는 `@wireweave/ui/styles/theme`은 `src/styles/theme.css` 원본을 가리킨다. 두 경로의 사용 예는 [README](../../README.md)에서 확인한다.
 
 호스트는 토큰을 다시 정의하지 않는다. 호스트별 추가 토큰이 필요하면 `--app-*` prefix 로 자기 globals.css 에서 정의하고 시맨틱 변수에 매핑.
 
