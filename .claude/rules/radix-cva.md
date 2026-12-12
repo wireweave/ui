@@ -78,7 +78,7 @@ DialogContent.displayName = 'DialogContent'
 
 - 일회성 일러스트 / 로고 그라디언트
 - variant prop 으로 노출되는 의도적 색상 선택지 (예: `<Badge color="green" />`)
-- 시맨틱 토큰으로 표현이 부적절한 강조 색 (color-mix 패턴 사용 — admin/CLAUDE.md 참조)
+- 시맨틱 토큰으로 표현이 부적절한 강조 색 (color-mix 패턴 사용 — design-tokens.md 참조)
 
 ## variant 디자인
 
@@ -90,7 +90,7 @@ CVA variant 는 호스트 앱 사용성 우선:
 
 ## 신규 컴포넌트 추가 절차
 
-1. Radix UI primitive 가 있으면 그 위에 빌드 (a11y 자동)
+1. Radix UI primitive를 조합한 뒤에도 접근 가능한 이름, 키보드 조작과 포커스 이동·복귀를 확인한다.
 2. CVA variant 정의 (variants / sizes / states)
 3. 모든 색은 시맨틱 토큰 참조
 4. `src/index.ts` 에 export 추가
@@ -102,4 +102,4 @@ CVA variant 는 호스트 앱 사용성 우선:
 
 - Storybook 이 1차 검증 도구. 모든 variant / size / state 가 한 페이지에 보여야 한다.
 - 단위 테스트는 동작 검증에 한정 (커스텀 동작이 있을 때만).
-- a11y 는 Radix 가 보장 — 직접 검증 불필요. 단, 커스텀 키보드 핸들러 추가 시 axe 검사.
+- 커스텀 키보드 핸들러를 추가하면 실제 키 조작 검증과 함께 axe 검사도 수행한다.

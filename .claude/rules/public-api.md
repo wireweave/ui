@@ -2,49 +2,14 @@
 paths:
   - 'src/index.ts'
   - 'src/server.ts'
-  - 'src/spec.ts'
+  - 'src/spec/index.ts'
+  - 'src/canvas/index.ts'
+  - 'src/graph/index.ts'
 ---
 
 # 공개 API 계약
 
-`@wireweave/ui` 는 dashboard / admin / 기타 wireweave 도구의 디자인시스템 단일 소스.
-
-## entry 구조
-
-| Subpath                | 용도                          | 환경                      |
-| ---------------------- | ----------------------------- | ------------------------- |
-| `@wireweave/ui`        | 메인 컴포넌트 + 훅            | `'use client'` (브라우저) |
-| `@wireweave/ui/server` | SSR-safe 유틸리티             | server / client 양쪽      |
-| `@wireweave/ui/spec`   | specification 메타포 컴포넌트 | `'use client'`            |
-| `@wireweave/ui/styles` | 번들 CSS (`ui.css`)           | static asset              |
-
-## stable export — `@wireweave/ui`
-
-### 컴포넌트
-
-기본 컴포넌트는 다음 카테고리:
-
-- 기본: `Button`, `Input`, `Textarea`, `Select`, `Checkbox`, `Switch`, `Slider`, `Label`
-- 컨테이너: `Card`, `Sheet`, `Dialog`, `AlertDialog`, `Popover`, `Tooltip`, `HoverCard`
-- 네비: `Sidebar*`, `Tabs`, `NavigationMenu`, `Breadcrumb`, `Pagination`
-- 표시: `Avatar`, `Badge`, `Alert`, `Toast`, `Progress`, `Skeleton`
-- 폼: `Form*` (React Hook Form 통합)
-- 테마: `ThemeProvider`, `ThemeToggle`, `useTheme`
-
-### 훅
-
-- `useTheme()` — 테마 관련
-- `useToast()` — toast 호출
-- 그 외 컴포넌트별 훅 (예: `useSidebar()`)
-
-### 유틸
-
-- `cn(...)` — `tailwind-merge` + `clsx` 합성
-
-## stable export — `@wireweave/ui/server`
-
-- `getThemeInitScript(storageKey?: string): string` — SSR FOUC 방지
-- 그 외 server-safe 유틸 (예: cookie 기반 초기 테마 결정)
+공개 경로는 `package.json`의 `exports`를 따른다. 메인과 `/spec`, `/canvas`, `/graph`의 심볼은 각 진입 파일에서 확인한다. SSR 초기화 함수 `getThemeInitScript`는 `/server`에서 가져온다. 번들 CSS는 `/styles`, 토큰 원본은 `/styles/theme`으로 불러온다. 기존 별칭도 호환성 검사에 포함한다.
 
 ## 새 컴포넌트 추가 절차
 
@@ -52,7 +17,7 @@ paths:
 2. `src/index.ts` 에 export
 3. `src/stories/<Name>.stories.tsx` 추가 (`storybook.md` 패턴)
 4. 라이트 / 다크 양쪽 시각 검증
-5. 사용 예제는 dashboard 또는 docs 의 `wireweave/docs/` 에 (선택)
+5. 공개 사용 예제는 README에서 확인할 수 있게 한다.
 
 ## BREAKING 변경
 
@@ -76,26 +41,8 @@ paths:
 - 버그 수정
 - 내부 리팩터
 
-## 의존자
+## 소비자 영향 평가
 
-- `dashboard` (Next.js) — `@wireweave/ui` 메인 + `/server` + `/styles`
-- `admin` (Next.js) — 동일
-- `docs` (VitePress) — `/styles` (테마 컴포넌트 없으면 메인은 미사용)
-- `wireweave/examples` (선택)
+독립 소비 예제에서 기존 import와 변경된 사용법을 모두 확인한다. 실제 소비 앱의 채택은 그 앱이 설치한 버전과 동작으로 판정한다. 변경 검증으로 패키지 발행이나 소비 앱 변경 권한이 생기지 않는다.
 
-## 의존자 영향 평가
-
-`@wireweave/ui` 는 dashboard / admin 의 모든 페이지가 의존. BREAKING 시:
-
-- 시각 회귀 검증 (스크린샷 또는 수동)
-- dashboard / admin 의 사용처 일괄 grep
-- 새 버전 publish → 의존자 PR 에서 `@wireweave/ui` 버전 bump + 변경 코드
-
-## 디자인 결정 단일 출처
-
-새 토큰 / 컴포넌트 / variant 의 디자인은 이 패키지에서 결정. dashboard / admin 이 자체 토큰 / 컴포넌트를 만들면 single source 원칙 위반.
-
-dashboard / admin 이 패키지에 없는 컴포넌트가 필요하면:
-
-1. 일회성이면 host 앱에 inline 구현 (단, `@wireweave/ui` 의 기본 컴포넌트 위에)
-2. 두 호스트가 모두 필요로 하면 `@wireweave/ui` 에 추가
+공통 표현과 조작은 이 패키지에서 관리한다. 앱별 업무 흐름은 소비자가 조합하고 여러 소비자에 필요한 동작만 기존 사용법과의 호환성을 확인한 뒤 공통화한다.

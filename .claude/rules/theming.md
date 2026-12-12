@@ -6,7 +6,7 @@ paths:
 
 # 테마 시스템
 
-다크 / 라이트 / system 3-mode. `html` 요소의 class (`light` / `dark`) 가 단일 진실 공급원.
+다크 / 라이트 / system 3-mode. 사용자가 선택한 모드와 실제 표시 테마를 구분한다. `system`에서는 OS 설정을 따르므로 `html`의 클래스만으로 선택값을 추론하지 않는다.
 
 ## 구성 요소
 

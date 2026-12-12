@@ -37,19 +37,12 @@ export function Example() {
 ## Theming
 
 The package ships a single source of truth for the Wireweave design system tokens.
-Light theme is the default; dark theme activates when the `.dark` class is present
-on a parent element (or via `prefers-color-scheme: dark`).
-
-```tsx
-<html className={isDark ? 'dark' : ''}>
-  <body>{/* … */}</body>
-</html>
-```
+The base tokens are light. In system mode, a dark OS preference applies dark tokens unless the root explicitly selects `.light`. Use `ThemeProvider` below to select light, dark or system mode.
 
 Semantic tokens (`--color-foreground`, `--color-background`, `--color-muted`, …) are
 defined in the package's `@theme` block and overridden under `.dark`. Consumers must
 not hardcode hex values; reference tokens via Tailwind arbitrary values such as
-`bg-[var(--color-paper-1)]` or via the documented utility classes.
+`bg-[var(--color-card)]` or via the documented utility classes.
 
 ## Consuming in a Vite / Tauri (CSR, non-SSR) app
 
