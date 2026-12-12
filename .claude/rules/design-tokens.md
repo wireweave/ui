@@ -52,12 +52,12 @@ paths:
 
 ## 새 토큰 추가 절차
 
-1. `src/styles/theme.css` 에 정의 (라이트 + `.dark` 양쪽)
+1. `src/styles/theme.css` 에 정의 (기본값, 시스템 다크와 명시적 `.dark`)
 2. 팔레트 변수 참조 (hex 직접 정의 금지)
 3. 라이트 / 다크 대비 검증 (WCAG AA: 본문 4.5:1, 비텍스트 3:1)
 4. `CLAUDE.md` 의 토큰 표 갱신
 5. 컴포넌트 / Storybook 양쪽에서 시각 검증
-6. dashboard / admin / docs 의 globals.css 가 자동으로 받음 (이 패키지의 theme.css 가 single source)
+6. 독립 소비 예제에서 해당 버전의 CSS를 불러와 토큰이 실제로 적용되는지 확인
 
 ## 알파 / mix 표현
 
