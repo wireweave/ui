@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.5.0-beta.2](https://github.com/wireweave/ui/compare/v0.5.0-beta.1...v0.5.0-beta.2) (2026-12-13)
+
+### Documentation
+
+- define accessible component and consumer checks (AGENTS.md) ([a02ddff](https://github.com/wireweave/ui/commit/a02ddff40e1711671ebcf25885706f7e2b8427b7))
+- distinguish built CSS from source tokens ([b308d6d](https://github.com/wireweave/ui/commit/b308d6d85913339f4223abecfad1df74467d8cee))
+- focus agent guidance on public contracts and observable evidence ([fa8700e](https://github.com/wireweave/ui/commit/fa8700e812587580a7bf41580d872fe0010ee648))
+- load shared AGENTS instructions from Claude ([c510191](https://github.com/wireweave/ui/commit/c510191f8fc9b36dea6d08b7db8a2a43ada0cb30))
+- point shared agent instructions at owning sources ([0cdfedb](https://github.com/wireweave/ui/commit/0cdfedbad6d242448f0e6e899f545d8c535753a8))
+- reconcile component and consumer verification guidance (.claude/rules/design-tokens.md) ([f8b0988](https://github.com/wireweave/ui/commit/f8b0988410873ed6b171d833b86114135bc9a2eb))
+- reconcile component and consumer verification guidance (.claude/rules/public-api.md) ([5159a3a](https://github.com/wireweave/ui/commit/5159a3a2bf2d9cf71864fe0494dcb54719f10142))
+- reconcile component and consumer verification guidance (.claude/rules/radix-cva.md) ([f6432bc](https://github.com/wireweave/ui/commit/f6432bc43e6a6cb6c8fe017acaeccbb321798c4e))
+- reconcile component and consumer verification guidance (.claude/rules/theming.md) ([24a1f51](https://github.com/wireweave/ui/commit/24a1f51a5e0104be5bb8f6e93909fa31ac29f8e6))
+- reconcile component and consumer verification guidance (CLAUDE.md) ([acdc89a](https://github.com/wireweave/ui/commit/acdc89a6bb2272a18d0f6516d675e6973b7b88ed))
+- reconcile component and consumer verification guidance (README.md) ([ea73c47](https://github.com/wireweave/ui/commit/ea73c47c2e435fe15b00db3e6e7a42a6c2e71f16))
+
 ## [0.5.0-beta.1](https://github.com/wireweave/ui/compare/v0.5.0-beta.0...v0.5.0-beta.1) (2026-07-18)
 
 ### Bug Fixes
