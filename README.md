@@ -97,6 +97,19 @@ import { getThemeInitScript } from '@wireweave/ui/server'
 
 or paste the equivalent IIFE into a `<script>` in the HTML `<head>`.
 
+## Development
+
+Use Node.js 26.15.1 (`.nvmrc`, including npm for trusted publishing) and pnpm 12.31.0
+(`packageManager`). pnpm installs the same Node.js runtime for project scripts via `devEngines.runtime`, including the Storybook build on Vercel.
+
+```bash
+nvm install
+pnpm install --frozen-lockfile
+pnpm build
+pnpm typecheck
+pnpm test
+```
+
 ## Storybook
 
 Browse all components, variants, and dark/light token previews at
