@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "npx --yes \"$(node -p 'require(\"./package.json\").packageManager')\" build-storybook",
+  "buildCommand": "sh scripts/vercel-pnpm.sh build-storybook",
   "outputDirectory": "storybook-static",
-  "installCommand": "npx --yes \"$(node -p 'require(\"./package.json\").packageManager')\" install --frozen-lockfile",
+  "installCommand": "sh scripts/vercel-pnpm.sh install --frozen-lockfile",
   "framework": null,
-  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- src/ .storybook/ package.json pnpm-lock.yaml pnpm-workspace.yaml .nvmrc vercel.json"
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- src/ .storybook/ package.json pnpm-lock.yaml pnpm-workspace.yaml .nvmrc vercel.json scripts/vercel-pnpm.sh"
 }
