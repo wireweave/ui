@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.0-beta.3](https://github.com/wireweave/ui/compare/v0.5.0-beta.2...v0.5.0-beta.3) (2026-12-27)
+
+### Bug Fixes
+
+- bootstrap pnpm before applying the project runtime on Vercel ([8541abb](https://github.com/wireweave/ui/commit/8541abbb7022835e5fe90e570285f3208bd79914))
+
 ## [0.5.0-beta.2](https://github.com/wireweave/ui/compare/v0.5.0-beta.1...v0.5.0-beta.2) (2026-12-13)
 
 ### Documentation
