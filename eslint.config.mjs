@@ -19,6 +19,7 @@ export default tseslint.config(
             'eslint.config.mjs',
             'commitlint.config.js',
             'vite.config.ts',
+            'test/package.test.mjs',
             'postcss.config.mjs',
             '.storybook/main.ts',
             '.storybook/preview.ts',
